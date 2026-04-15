@@ -7,7 +7,7 @@ const Getproduct = () => {
     const [loading, setLoading] = useState("");
     const [error, setError] = useState("");
     const navigate = useNavigate();
-    const image_url = "http://joykuria.alwaysdata.net/static/images/";
+    const image_url = "https://joykuria.alwaysdata.net/static/images/";
 
     const getproducts = async () => {
         setLoading("Please wait...");

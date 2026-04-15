@@ -1,11 +1,10 @@
-import { Link } from "react-router-dom"; //it is used for navigation or routing
-import { useState} from "react"; //it is used for state management
-import axios from "axios"; //it is used to access the API
+import { Link } from "react-router-dom"; 
+import { useState } from "react"; 
+import axios from "axios"; 
 
 const Signup = () => {
-    // initialize the variables
     const [username, setUsername] = useState("");
-    const [email, setEmail] = useState ("");
+    const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [phone, setPhone] = useState("");
 
@@ -13,107 +12,131 @@ const Signup = () => {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState("");
 
+    // Styles
+    const pageStyle = {
+        backgroundColor: "#000000",
+        minHeight: "100vh",
+        display: "flex",
+        alignItems: "center",
+        color: "#f8f9fa"
+    };
 
-    // an arrow function to submit user data
+    const cardStyle = {
+        backgroundColor: "#1a1a1a",
+        border: "1px solid #d4af37",
+        borderRadius: "12px",
+    };
+
+    const goldButtonStyle = {
+        backgroundColor: "#d4af37",
+        color: "#000",
+        fontWeight: "bold",
+        border: "none"
+    };
+
     const submit = async (e) => {
-        e.preventDefault(); //prevent default JS actions e.g submit
-
-        // update the state of the app to be loading
-        setLoading("Please wait as we upload the data")
-
+        e.preventDefault(); 
+        setLoading("Uploading data...");
         try {
-            // let the user enter their details
-            // update the user details using the hooks
-            // create an object called Formdata()
             const data = new FormData();
             data.append('username', username);
             data.append('email', email);
             data.append('passwd', password);
             data.append('phone', phone);
 
-            // post the data to the API
-            //CREATE AN OBJECT TO STORE THE API details 
-            const response = await axios.post("https://joykuria.alwaysdata.net/api/signup", data);
-
-            //set the state  to be loading
-            setLoading("Success")
-
-            //clear the input fields
-            setUsername("");
-            setEmail("");
-            setPassword("");
-            setPhone("");
-
-        }catch (error){
-            console.log("An error occurred");
-            alert("An error occured");
-
-            }
-        
-        };
-        
-    
-
+            await axios.post("https://joykuria.alwaysdata.net/api/signup", data);
+            setLoading("Success!");
+            setUsername(""); setEmail(""); setPassword(""); setPhone("");
+        } catch (error) {
+            setLoading("");
+            alert("An error occurred");
+        }
+    };
 
     return (
-       <div className="row justify-content-center mt-4">
-            <div className="col-md-6 card shadow p-4">
-                <h2>Signup</h2>
-                <form onSubmit={submit}>
+        <div style={pageStyle} className="container-fluid">
+            {/* Custom CSS to make placeholders light */}
+            <style>
+                {`
+                .custom-input::placeholder {
+                    color: #ced4da !important;
+                    opacity: 0.7;
+                }
+                .custom-input:focus {
+                    background-color: #2a2a2a !important;
+                    color: white !important;
+                    border-color: #d4af37 !important;
+                    box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25) !important;
+                }
+                `}
+            </style>
 
-                    {loading}
-                    <input 
-                    type="text" 
-                    className="form-control" 
-                    value = {username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    placeholder="Enter Username.." 
-                    required/>
+            <div className="row justify-content-center w-100">
+                <div className="col-md-5 card shadow-lg p-4" style={cardStyle}>
+                    <h2 className="text-center mb-4" style={{ color: "#d4af37" }}>Signup</h2>
+                    
+                    <form onSubmit={submit}>
+                        <div className="text-info mb-2 text-center">{loading}</div>
 
-                    <br />
+                        <div className="mb-3">
+                            <input 
+                                type="text" 
+                                className="form-control bg-dark text-light border-secondary custom-input" 
+                                value={username}
+                                onChange={(e) => setUsername(e.target.value)}
+                                placeholder="Username" 
+                                required
+                            />
+                        </div>
 
-                    <input 
-                    type="email" 
-                    className="form-control" 
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter Email.." 
-                    required/>
+                        <div className="mb-3">
+                            <input 
+                                type="email" 
+                                className="form-control bg-dark text-light border-secondary custom-input" 
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder="Email Address" 
+                                required
+                            />
+                        </div>
 
-                    <br />
+                        <div className="mb-3">
+                            <input 
+                                type="password" 
+                                className="form-control bg-dark text-light border-secondary custom-input"
+                                value={password} 
+                                onChange={(e) => setPassword(e.target.value)}
+                                placeholder="Password" 
+                                required
+                            />
+                        </div>
 
-                    <input 
-                    type="password" 
-                    className="form-control"
-                    value={password} 
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter Password.." 
-                    required/>
+                        <div className="mb-4">
+                            <input 
+                                type="text" 
+                                className="form-control bg-dark text-light border-secondary custom-input" 
+                                value={phone}
+                                onChange={(e) => setPhone(e.target.value)}
+                                placeholder="Phone Number" 
+                                required
+                            />
+                        </div>
 
-                      <br />
+                        <button type="submit" className="btn w-100 mb-3 py-2" style={goldButtonStyle}>
+                            Create Account
+                        </button>
+                    </form>
 
-                    <input 
-                    type="text" 
-                    className="form-control" 
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="Enter Phone Number.." 
-                    required/>
-
-                      <br />
-
-                    <button type="submit" className="btn btn-primary">Create account</button>
-
-
-                </form>
-
-                Already have an account? <Link to='/sigin'>Sign in</Link>
-
+                    <div className="text-center">
+                        <span className="text-secondary small">Already have an account?</span>{" "}
+                        <Link to='/signin' style={{ color: "#d4af37", textDecoration: "none", fontWeight: "500" }}>
+                            Sign in
+                        </Link>
+                    </div>
+                </div>
             </div>
-
         </div>
-    )
+    );
 };
-
 
 export default Signup;

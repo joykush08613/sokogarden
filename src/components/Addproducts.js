@@ -1,234 +1,159 @@
-import { useState } from "react"; // for state management
-
-import axios from "axios"; //For API Access
-
-
+import { useState } from "react";
+import axios from "axios";
 
 const Addproduct = () => {
-
-
-
-      //Initialize product details hooks
-
+  // Initialize product details hooks
   const [product_name, setProductName] = useState("");
-
   const [product_description, setProductDescription] = useState("");
-
   const [product_cost, setProductCost] = useState("");
-
   const [product_photo, setProductPhoto] = useState(null);
 
-  
-
-    // Hooks for information messages
-
+  // Hooks for information messages
   const [loading, setLoading] = useState("");
-
   const [message, setMessage] = useState("");
-
   const [error, setError] = useState("");
 
+  // Custom Styles
+  const pageStyle = {
+    backgroundColor: "#000000", // Pure black background
+    minHeight: "100vh",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    padding: "20px"
+  };
 
+  const cardStyle = {
+    backgroundColor: "#1a1a1a", // Deep charcoal card
+    border: "1px solid #d4af37", // Gold border
+    borderRadius: "12px",
+    color: "#f8f9fa"
+  };
 
-  //Submit Function
+  const goldHeaderStyle = {
+    color: "#d4af37", // Gold for the title
+    fontWeight: "bold"
+  };
 
+  const goldButtonStyle = {
+    backgroundColor: "#d4af37",
+    color: "#000", // Black text on gold button
+    fontWeight: "bold",
+    border: "none"
+  };
+
+  // Submit Function
   const submit = async (e) => {
-
-    //Prevent default actions
-
     e.preventDefault();
-
-    //update loading hook to show progress
-
-    setLoading("Pleaser wait ... ");
-
-
-
-    //add all updated hooks to data variable
+    setLoading("Please wait... uploading product");
+    setMessage("");
+    setError("");
 
     const data = new FormData();
-
     data.append("product_name", product_name);
-
     data.append("product_description", product_description);
-
     data.append("product_cost", product_cost);
-
     data.append("product_photo", product_photo);
 
-
-
-    //Post data to Backend API
-
     try {
-
-      const response = await axios.post(
-
-        "https://joykuria.alwaysdata.net/api/add_product",
-
-        data
-
-      );
-
-      //Set loading message to empty, after a successful POST to API
-
-      setLoading("")
-
-      //Update message hook to successfully Added to notify the user.
-
+      await axios.post("https://joykuria.alwaysdata.net/api/add_product", data);
+      setLoading("");
       setMessage("Product Added successfully!");
-
-    //   setMessage(response.data.success);
-
-
-
-      // reset the input fields 
-
+      
+      // Reset fields
       setProductName("");
-
       setProductDescription("");
-
       setProductCost("");
-
-      setProductPhoto("");
-
-
-
-      //Catch Any server error, i.e internet issues , server errors
-
+      setProductPhoto(null);
     } catch (error) {
-
+      setLoading("");
       setError("Failed to add product. Please try again.");
-
     }
-
-  }
-
-
-
- 
-
-
+  };
 
   return (
+    <div style={pageStyle}>
+      {/* CSS for Light Placeholders & Focus states */}
+      <style>
+        {`
+          .custom-input::placeholder {
+            color: #ced4da !important;
+            opacity: 0.7;
+          }
+          .custom-input:focus {
+            background-color: #2a2a2a !important;
+            color: white !important;
+            border-color: #d4af37 !important;
+            box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25) !important;
+          }
+          .custom-input {
+            background-color: #212529 !important;
+            border-color: #495057 !important;
+            color: white !important;
+          }
+        `}
+      </style>
 
-    
-
-    <div className="card">
-      <div className="col-md-6 card shadow p-4">
-
+      <div className="col-md-6 card shadow-lg p-4" style={cardStyle}>
         <form onSubmit={submit}>
+          {/* Status Messages */}
+          {loading && <div className="text-info mb-2 small">{loading}</div>}
+          {message && <div className="text-success mb-2 small">{message}</div>}
+          {error && <div className="text-danger mb-2 small">{error}</div>}
 
-            {/* Bind user loding, success, error messages */}
+          <h3 className="text-center mb-4" style={goldHeaderStyle}>Upload Product</h3>
 
-            {loading}
-
-            {message}
-
-            {error}
-
-            <h3>Upload Products</h3>
-
-            {/* Call setProductName onChange to update  product name Hook */}
-
+          <div className="mb-3">
             <input
-
               type="text"
-
               placeholder="Enter Product Name"
-
-              className="form-control"
-
+              className="form-control custom-input"
               value={product_name}
-
               onChange={(e) => setProductName(e.target.value)}
-
               required
+            />
+          </div>
 
-            /> <br />
-
-
-
-            {/* Call setProductDescription onChange to update  product description Hook */}
-
-           <textarea
-
-              className="form-control"
-
+          <div className="mb-3">
+            <textarea
+              className="form-control custom-input"
               placeholder="Describe your Product"
-
+              rows="3"
               value={product_description}
-
               onChange={(e) => setProductDescription(e.target.value)}
-
               required
-
             ></textarea>
+          </div>
 
-            <br />
-
-      
-
-             {/* Call setProductCost onChange to update  product cost Hook */}
-
+          <div className="mb-3">
             <input
-
               type="number"
-
               placeholder="Enter Product Cost"
-
-              className="form-control"
-
+              className="form-control custom-input"
               value={product_cost}
-
               onChange={(e) => setProductCost(e.target.value)}
-
               required
-
             />
+          </div>
 
-            <br />
-
-        
-
-             {/* Call setProductPhoto onChange to update  product photo Hook */}
-
-             <b>Browse/Upload Product Image</b>
-
+          <div className="mb-4">
+            <label className="form-label text-secondary small">Browse/Upload Product Image</label>
             <input
-
               type="file"
-
-              className="form-control"
-
+              className="form-control custom-input"
               accept="image/*"
-
               onChange={(e) => setProductPhoto(e.target.files[0])}
-
               required
-
             />
+          </div>
 
-            <br />
-
-           {/* submit button */}
-
-          <button type="submit" className="btn btn-primary">
-
-               Upload Product
-
+          <button type="submit" className="btn w-100 py-2" style={goldButtonStyle}>
+            Upload Product
           </button>
-
         </form>
-
       </div>
-
     </div>
-
   );
-
 };
-
-
 
 export default Addproduct;
